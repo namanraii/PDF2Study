@@ -4,7 +4,7 @@
 
 **Turn a PDF into editable flashcards, then check each answer against the original page.** Your files stay on your device. No account, API key or upload required.
 
-[**Try the English editor →**](https://pdf2study.fitpier2.chatgpt.site/#review)　·　[**Download the offline app**](https://github.com/uhfra/PDF2Study/raw/refs/heads/main/dist/PDF2Study.html)　·　[**Try 5 bugs in your browser**](https://pdf2study.fitpier2.chatgpt.site/try.html)
+[**Try the English editor →**](https://pdf2study.fitpier2.chatgpt.site/#review)　·　[**Download the offline app**](https://github.com/uhfra/PDF2Study/raw/refs/heads/main/dist/PDF2Study.html)　·　[**Make your first contribution**](#make-your-first-contribution)
 
 [![Page 1 of the sample PDF becomes a fill-in-the-blank card. The answer is chloroplasts. Open the interactive demo.](docs/example.svg)](https://pdf2study.fitpier2.chatgpt.site/#review)
 
@@ -20,19 +20,20 @@ If the offline editor helps you study, **star this repository** to find it again
 
 ## Make your first contribution
 
-[Find unclaimed beginner issues](https://github.com/uhfra/PDF2Study/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+comments%3A0+label%3A%22good+first+issue%22) · [All help wanted](https://github.com/uhfra/PDF2Study/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) · [Setup and tests](CONTRIBUTING.md#english)
+**Use Anki?** [Test a three-card import and write a short guide (#31)](https://github.com/uhfra/PDF2Study/issues/31). Start with the biology example above. You can do this without installing Node.js.
 
-[**Run a failing example in your browser →**](https://pdf2study.fitpier2.chatgpt.site/try.html) No setup needed. The examples use a fixed snapshot so you can compare them with the current code. Follow the issue link to check if a fix is already in progress.
+**Prefer JavaScript?** Pick one of these tasks. The first two include a command you can run from a fresh checkout.
 
-| Area | Try this | Where to start |
+| Task | What to check | Start here |
 | --- | --- | --- |
-| PDF text | [Fix a split word](https://pdf2study.fitpier2.chatgpt.site/try.html#52) | [#52](https://github.com/uhfra/PDF2Study/issues/52) · `clean` in [study.mjs](src/study.mjs) |
-| Duplicate passages | [Remove a bullet and compare](https://pdf2study.fitpier2.chatgpt.site/try.html#46) | [#46](https://github.com/uhfra/PDF2Study/issues/46) · `statementKey` in [study.mjs](src/study.mjs) |
-| Concept maps | [Spot a lowercase acronym](https://pdf2study.fitpier2.chatgpt.site/try.html#53) | [#53](https://github.com/uhfra/PDF2Study/issues/53) · `mapView` and `saveNotes` in [app.mjs](src/app.mjs) |
-| Error messages | [Explore the English editor](https://pdf2study.fitpier2.chatgpt.site/#review) | [#54](https://github.com/uhfra/PDF2Study/issues/54) · Explain why password-protected PDFs cannot be read. Use a mock reader. |
-| Anki Desktop | [Write a short import guide](https://github.com/uhfra/PDF2Study/issues/31) | Exclude one sample card and verify the imported count. No JavaScript required. |
+| [Pasted lists (#67)](https://github.com/uhfra/PDF2Study/issues/67) | Two bullet-separated facts should stay separate on every platform. | [Sentence splitting](src/study.mjs) |
+| [English abbreviations (#68)](https://github.com/uhfra/PDF2Study/issues/68) | Keep “The U.S.” in front of a department name without joining unrelated sentences. | [Sentence splitting](src/study.mjs) |
+| [PDF cleanup (#69)](https://github.com/uhfra/PDF2Study/issues/69) | Simulate a failed import and check that the reader releases the page. Tests only. | [Reader tests](tests/study.test.mjs) |
+| [Scientific terms (#53)](https://github.com/uhfra/PDF2Study/issues/53) | Keep RNA uppercase in both the concept map and the downloaded notes. | [Try the example](https://pdf2study.fitpier2.chatgpt.site/try.html#53) |
 
-Check the latest comments before starting. If you get stuck, share a small invented example in the issue. Italian and English are both welcome.
+Check the latest comments and [open pull requests](https://github.com/uhfra/PDF2Study/pulls) before starting. Leave a short note on the issue with your plan, in English or Italian.
+
+[Browse beginner issues](https://github.com/uhfra/PDF2Study/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22) · [Setup and tests](CONTRIBUTING.md#english) · [See a merged fix with regression tests (#60)](https://github.com/uhfra/PDF2Study/pull/60)
 
 ## Italiano
 
