@@ -353,3 +353,34 @@ test('Dr. does not merge with an ordinary following sentence',()=>{
   const {summary} = study([{page:4,text:first+' '+second}]);
   assert.deepEqual(summary.map(s=>s.text),[first,second]);
 });
+
+test('a repeated statement with a leading bullet keeps the first passage and its page',()=>{
+  const plain = 'Leaves absorb sunlight during photosynthesis.';
+  for (const bullet of ['•','▪']) {
+    const listed = `${bullet} ${plain}`;
+    for (const [first,second] of [[plain,listed],[listed,plain]]) {
+      const {summary,cards} = study([{page:2,text:first},{page:7,text:second}]);
+
+      assert.deepEqual(summary.map(s=>[s.text,s.page]),[[first,2]]);
+      assert.ok(cards.every(c=>c.text===first && c.page===2));
+    }
+  }
+});
+
+test('only one leading bullet followed by a space is ignored when comparing',()=>{
+  const plain = 'Leaves absorb sunlight during photosynthesis.';
+  for (const other of [
+    '•Leaves absorb sunlight during photosynthesis.',
+    '• • Leaves absorb sunlight during photosynthesis.',
+    '- Leaves absorb sunlight during photosynthesis.',
+    'Leaves absorb • sunlight during photosynthesis.',
+    '• Leaves absorb sunlight during photosynthesis?'
+  ]) {
+    const {summary} = study([{page:2,text:plain},{page:7,text:other}]);
+    assert.deepEqual(summary.map(s=>[s.text,s.page]),[[plain,2],[other,7]]);
+  }
+
+  const values = ['• 5 degrees slow the chemical reaction.','• -5 degrees slow the chemical reaction.'];
+  const {summary} = study(values.map((text,i)=>({page:i+1,text})));
+  assert.deepEqual(summary.map(s=>s.text),values);
+});
